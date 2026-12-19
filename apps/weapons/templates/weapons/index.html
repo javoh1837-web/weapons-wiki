@@ -1,8 +1,9 @@
 {% extends "base.html" %}
+{% block title %}Browse · Weapons Wiki{% endblock %}
 {% block content %}
 <h1>Weapons</h1>
 
-<form method="get" action="{{ url_for('weapons.index') }}">
+<form class="filters" method="get" action="{{ url_for('weapons.index') }}">
   <input type="search" name="q" value="{{ q }}" placeholder="Search by name or designation">
   <select name="category">
     <option value="">All categories</option>
@@ -13,17 +14,18 @@
   <button type="submit">Filter</button>
 </form>
 
-{% if current_user.is_authenticated and current_user.is_admin %}
-  <p><a href="{{ url_for('weapons.create') }}">+ Add weapon</a></p>
-{% endif %}
-
 {% if weapons %}
-  <ul class="weapon-list">
+  <ul class="weapon-grid">
     {% for w in weapons %}
       <li>
-        <a href="{{ url_for('weapons.detail', weapon_id=w.id) }}">{{ w.name }}</a>
-        {% if w.designation %}<small>({{ w.designation }})</small>{% endif %}
-        <span class="muted">{{ w.category }}{% if w.country_of_origin %} · {{ w.country_of_origin }}{% endif %}{% if w.introduced_year %} · {{ w.introduced_year }}{% endif %}</span>
+        <a class="weapon-card" href="{{ url_for('weapons.detail', weapon_id=w.id) }}">
+          <span class="tag">{{ w.category }}</span>
+          <h3>{{ w.name }}</h3>
+          {% if w.designation %}<span class="designation">{{ w.designation }}</span>{% endif %}
+          <span class="meta">
+            {{ w.country_of_origin or 'Unknown origin' }}{% if w.introduced_year %} &middot; {{ w.introduced_year }}{% endif %}
+          </span>
+        </a>
       </li>
     {% endfor %}
   </ul>
@@ -38,6 +40,6 @@
     {% endif %}
   </nav>
 {% else %}
-  <p>No weapons found.</p>
+  <p class="muted">No weapons found.</p>
 {% endif %}
 {% endblock %}

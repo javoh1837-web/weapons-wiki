@@ -159,3 +159,11 @@ def test_admin_delete(app, admin_client, weapon_id):
     assert resp.status_code == 302
     with app.app_context():
         assert db.session.get(Weapon, weapon_id) is None
+
+
+def test_seed_weapons_is_idempotent(app):
+    runner = app.test_cli_runner()
+    first = runner.invoke(args=["seed_weapons"])
+    assert first.exit_code == 0 and "Added 8" in first.output
+    second = runner.invoke(args=["seed_weapons"])
+    assert "Added 0, skipped 8" in second.output

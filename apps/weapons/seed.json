@@ -1,0 +1,73 @@
+[
+    {
+        "name": "Mosin-Nagant",
+        "designation": "M1891",
+        "category": "Bolt-action rifle",
+        "country_of_origin": "Russian Empire",
+        "manufacturer": "Tula, Izhevsk and Sestroretsk arsenals",
+        "introduced_year": 1891,
+        "description": "Five-round, bolt-action military rifle adopted by the Russian Empire.",
+        "history": "Served through the Russo-Japanese War, both World Wars and many later conflicts, and remained in use in various roles for well over a century."
+    },
+    {
+        "name": "AK-47",
+        "designation": "Avtomat Kalashnikova",
+        "category": "Assault rifle",
+        "country_of_origin": "Soviet Union",
+        "manufacturer": "Izhmash",
+        "introduced_year": 1949,
+        "description": "Selective-fire, gas-operated assault rifle designed by Mikhail Kalashnikov.",
+        "history": "Adopted by the Soviet Army in 1949. It became one of the most widely produced and distributed firearms in history."
+    },
+    {
+        "name": "Colt M1911",
+        "designation": "M1911",
+        "category": "Semi-automatic pistol",
+        "country_of_origin": "United States",
+        "manufacturer": "Colt's Manufacturing Company",
+        "introduced_year": 1911,
+        "description": "Single-action, magazine-fed pistol designed by John Browning.",
+        "history": "Standard-issue sidearm of the US armed forces from 1911 until the mid-1980s."
+    },
+    {
+        "name": "M1 Garand",
+        "designation": "M1",
+        "category": "Semi-automatic rifle",
+        "country_of_origin": "United States",
+        "manufacturer": "Springfield Armory",
+        "introduced_year": 1936,
+        "description": "Gas-operated, clip-fed semi-automatic rifle designed by John Garand.",
+        "history": "The standard US infantry rifle during World War II and the Korean War."
+    },
+    {
+        "name": "StG 44",
+        "designation": "Sturmgewehr 44",
+        "category": "Assault rifle",
+        "country_of_origin": "Germany",
+        "manufacturer": "C. G. Haenel",
+        "introduced_year": 1944,
+        "description": "Selective-fire rifle firing an intermediate cartridge.",
+        "history": "Often regarded as the first widely fielded assault rifle and an influence on later designs."
+    },
+    {
+        "name": "Katana",
+        "category": "Sword",
+        "country_of_origin": "Japan",
+        "description": "Curved, single-edged sword traditionally carried by samurai.",
+        "history": "Developed in the Muromachi period, and closely associated with samurai culture."
+    },
+    {
+        "name": "Gladius",
+        "category": "Sword",
+        "country_of_origin": "Roman Republic",
+        "description": "Short, double-edged sword used by Roman legionaries.",
+        "history": "Used for centuries by Roman infantry, mainly as a thrusting weapon in close formation."
+    },
+    {
+        "name": "English Longbow",
+        "category": "Bow",
+        "country_of_origin": "England",
+        "description": "Tall self bow, typically made of yew, used by English and Welsh archers.",
+        "history": "Famous for its role in the Hundred Years' War, including the Battle of Agincourt in 1415."
+    }
+]

@@ -1,16 +1,23 @@
 {% extends "base.html" %}
+{% block title %}{{ title }} · Weapons Wiki{% endblock %}
 {% block content %}
-<h1>{{ title }}</h1>
-<form method="post" novalidate>
-  {{ form.hidden_tag() }}
-  {% for field in form if field.widget.input_type != 'hidden' %}
-    <p>
-      {{ field.label }}<br>
-      {{ field() }}
-      {% for e in field.errors %}<br><small class="error">{{ e }}</small>{% endfor %}
-    </p>
-  {% endfor %}
-  <button type="submit">Save</button>
-  <a href="{{ url_for('weapons.index') }}">Cancel</a>
-</form>
+<section class="card card-wide">
+  <h1>{{ title }}</h1>
+  <form method="post" novalidate class="stack">
+    {{ form.hidden_tag() }}
+    <div class="form-grid">
+      {% for field in form if field.widget.input_type != 'hidden' %}
+        <div class="field {% if field.name in ['description', 'history', 'image_url', 'source_url', 'name'] %}full{% endif %}">
+          {{ field.label }}
+          {{ field() }}
+          {% for e in field.errors %}<small class="error">{{ e }}</small>{% endfor %}
+        </div>
+      {% endfor %}
+    </div>
+    <div class="form-actions">
+      <button type="submit">Save</button>
+      <a class="btn-ghost" href="{{ url_for('weapons.index') }}">Cancel</a>
+    </div>
+  </form>
+</section>
 {% endblock %}

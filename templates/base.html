@@ -3,24 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}weapons-wiki{% endblock %}</title>
+  <title>{% block title %}Weapons Wiki{% endblock %}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-  {% block head %}{% endblock %}
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="/">weapons-wiki</a>
-    <nav>
-      {% if current_user is defined %}
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="{{ url_for('main.index') }}">Weapons<span>Wiki</span></a>
+      <nav>
+        <a href="{{ url_for('weapons.index') }}">Browse</a>
         {% if current_user.is_authenticated %}
-          <a href="{{ url_for('accounts.profile') }}">{{ current_user.email }}</a>
+          {% if current_user.is_admin %}
+            <a href="{{ url_for('weapons.create') }}">Add weapon</a>
+            <a href="/admin/">Admin</a>
+          {% endif %}
+          <a href="{{ url_for('accounts.profile') }}">Profile</a>
+          <form class="inline" method="post" action="{{ url_for('accounts.logout') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="link">Log out</button>
+          </form>
         {% else %}
           <a href="{{ url_for('accounts.login') }}">Log in</a>
-          <a href="{{ url_for('accounts.register') }}">Register</a>
+          <a class="btn btn-sm" href="{{ url_for('accounts.register') }}">Sign up</a>
         {% endif %}
-      {% endif %}
-      {% block nav %}{% endblock %}
-    </nav>
+      </nav>
+    </div>
   </header>
 
   <main class="container">
@@ -31,5 +38,9 @@
     {% endwith %}
     {% block content %}{% endblock %}
   </main>
+
+  <footer class="site-footer">
+    <div class="container">Weapons Wiki &middot; a historical reference</div>
+  </footer>
 </body>
 </html>
