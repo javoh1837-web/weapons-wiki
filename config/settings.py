@@ -1,4 +1,5 @@
 """Project settings (Django-style). Secrets and per-environment values come from .env."""
+
 import os
 from pathlib import Path
 
@@ -20,6 +21,7 @@ class BaseConfig:
     INSTALLED_APPS = [
         "apps.main",
         "apps.accounts",
+        "apps.weapons",
         # forge:apps
     ]
 
@@ -59,7 +61,9 @@ def get_config(name=None):
     try:
         config = CONFIGS[name]
     except KeyError:
-        raise RuntimeError(f"Unknown APP_ENV '{name}'. Choose one of: {', '.join(CONFIGS)}") from None
+        raise RuntimeError(
+            f"Unknown APP_ENV '{name}'. Choose one of: {', '.join(CONFIGS)}"
+        ) from None
     if name == "production" and config.SECRET_KEY == INSECURE_KEY:
         raise RuntimeError("SECRET_KEY must be set in the environment for production.")
     return config

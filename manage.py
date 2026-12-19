@@ -1,5 +1,6 @@
 #!/usr/bin/env python
 """Command-line utility for weapons-wiki (powered by flaskforge)."""
+
 import sys
 
 
