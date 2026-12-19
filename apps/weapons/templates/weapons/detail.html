@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<article>
+  <h1>{{ weapon.name }}</h1>
+  {% if weapon.designation %}<p class="muted">{{ weapon.designation }}</p>{% endif %}
+
+  {% if weapon.image_url and weapon.image_url.startswith(('http://', 'https://')) %}
+    <img src="{{ weapon.image_url }}" alt="{{ weapon.name }}" style="max-width:100%">
+  {% endif %}
+
+  <dl>
+    <dt>Category</dt><dd>{{ weapon.category }}</dd>
+    {% if weapon.country_of_origin %}<dt>Country</dt><dd>{{ weapon.country_of_origin }}</dd>{% endif %}
+    {% if weapon.manufacturer %}<dt>Manufacturer</dt><dd>{{ weapon.manufacturer }}</dd>{% endif %}
+    {% if weapon.introduced_year %}<dt>Introduced</dt><dd>{{ weapon.introduced_year }}</dd>{% endif %}
+  </dl>
+
+  {% if weapon.description %}<h2>Description</h2><p>{{ weapon.description }}</p>{% endif %}
+  {% if weapon.history %}<h2>History</h2><p>{{ weapon.history }}</p>{% endif %}
+
+  {% if weapon.source_url and weapon.source_url.startswith(('http://', 'https://')) %}
+    <p><a href="{{ weapon.source_url }}" rel="noopener noreferrer" target="_blank">Source</a></p>
+  {% endif %}
+</article>
+
+<p><a href="{{ url_for('weapons.index') }}">&larr; Back to list</a></p>
+
+{% if current_user.is_authenticated and current_user.is_admin %}
+  <p>
+    <a href="{{ url_for('weapons.edit', weapon_id=weapon.id) }}">Edit</a>
+  </p>
+  <form method="post" action="{{ url_for('weapons.delete', weapon_id=weapon.id) }}"
+        onsubmit="return confirm('Delete this weapon?');">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button type="submit">Delete</button>
+  </form>
+{% endif %}
+{% endblock %}

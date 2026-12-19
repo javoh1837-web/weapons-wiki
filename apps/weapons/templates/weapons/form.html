@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ title }}</h1>
+<form method="post" novalidate>
+  {{ form.hidden_tag() }}
+  {% for field in form if field.widget.input_type != 'hidden' %}
+    <p>
+      {{ field.label }}<br>
+      {{ field() }}
+      {% for e in field.errors %}<br><small class="error">{{ e }}</small>{% endfor %}
+    </p>
+  {% endfor %}
+  <button type="submit">Save</button>
+  <a href="{{ url_for('weapons.index') }}">Cancel</a>
+</form>
+{% endblock %}

@@ -1,9 +1,43 @@
 {% extends "base.html" %}
-{% block title %}Weapons{% endblock %}
-
 {% block content %}
-<section class="card">
-  <h1>Weapons</h1>
-  <p>The <code>weapons</code> app works. Edit <code>apps/weapons/templates/weapons/index.html</code>.</p>
-</section>
+<h1>Weapons</h1>
+
+<form method="get" action="{{ url_for('weapons.index') }}">
+  <input type="search" name="q" value="{{ q }}" placeholder="Search by name or designation">
+  <select name="category">
+    <option value="">All categories</option>
+    {% for c in categories %}
+      <option value="{{ c }}" {{ 'selected' if c == category }}>{{ c }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit">Filter</button>
+</form>
+
+{% if current_user.is_authenticated and current_user.is_admin %}
+  <p><a href="{{ url_for('weapons.create') }}">+ Add weapon</a></p>
+{% endif %}
+
+{% if weapons %}
+  <ul class="weapon-list">
+    {% for w in weapons %}
+      <li>
+        <a href="{{ url_for('weapons.detail', weapon_id=w.id) }}">{{ w.name }}</a>
+        {% if w.designation %}<small>({{ w.designation }})</small>{% endif %}
+        <span class="muted">{{ w.category }}{% if w.country_of_origin %} · {{ w.country_of_origin }}{% endif %}{% if w.introduced_year %} · {{ w.introduced_year }}{% endif %}</span>
+      </li>
+    {% endfor %}
+  </ul>
+
+  <nav class="pagination">
+    {% if pagination.has_prev %}
+      <a href="{{ url_for('weapons.index', page=pagination.prev_num, q=q, category=category) }}">&laquo; Prev</a>
+    {% endif %}
+    <span>Page {{ pagination.page }} of {{ pagination.pages }}</span>
+    {% if pagination.has_next %}
+      <a href="{{ url_for('weapons.index', page=pagination.next_num, q=q, category=category) }}">Next &raquo;</a>
+    {% endif %}
+  </nav>
+{% else %}
+  <p>No weapons found.</p>
+{% endif %}
 {% endblock %}
