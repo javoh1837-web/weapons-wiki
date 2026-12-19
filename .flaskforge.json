@@ -1,0 +1,14 @@
+{
+  "flaskforge": "0.1.4",
+  "project": "weapons-wiki",
+  "extensions": [
+    "sqlalchemy",
+    "migrate",
+    "login",
+    "wtf"
+  ],
+  "apps": [
+    "apps.main",
+    "apps.accounts"
+  ]
+}
