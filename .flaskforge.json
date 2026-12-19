@@ -5,7 +5,8 @@
     "sqlalchemy",
     "migrate",
     "login",
-    "wtf"
+    "wtf",
+    "admin"
   ],
   "apps": [
     "apps.main",
